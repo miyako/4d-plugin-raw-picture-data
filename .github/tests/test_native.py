@@ -567,7 +567,7 @@ class NativeConfigurationTests(unittest.TestCase):
         self.assertIn("tag: ${{ steps.set.outputs.tag }}", WORKFLOW)
         self.assertIn("version: ${{ steps.set.outputs.version }}", WORKFLOW)
         self.assertIn("needs: version", WORKFLOW)
-        self.assertIn("needs: [version, build-windows]", WORKFLOW)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", WORKFLOW)
         self.assertLess(WORKFLOW.index("--verify-bundle"), WORKFLOW.index("- name: codesign"))
 
     def test_windows_exact_output_matches_release_x64_project(self):
