@@ -3,7 +3,7 @@ name: Ownership
 on:
   push:
     branches:
-      - master
+      - main
       - miyako-raw-picture-ownership-audit
     paths:
       - '4D Plugin API/**'
